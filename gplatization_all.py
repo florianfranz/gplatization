@@ -49,7 +49,7 @@ def check_rotation(init_000, coords_age, lon,lat,angle,tolerance=0.1):
     p_omega = angle
     p_point_in = Point(init_000[0],init_000[1])
     p_point_out = manodina(p_point_in,p_axe,p_omega)
-
+    #DO this with a few other points, not only init_000
     """plt.figure(figsize=(6, 6))
     plt.plot(coords_age[:, 0], coords_age[:, 1], 'b-', label='coords_age polygon')
     plt.plot(p_point_out.x, p_point_out.y, 'ro', label='p_point_out')
@@ -151,6 +151,7 @@ output_lines = ["ID\tRECON_AGE\tLAT\tLON\tANGLE\tREF!\tNAME"]
 
 for name in name_terr_dict:
     name_filter = gdf[gdf["NAME_TERR"] == name]
+
     ref_polyg = name_filter[name_filter["APPEARANCE"] == 0]
     if not ref_polyg.empty:
         ref_geom = ref_polyg.geometry.iloc[0]
@@ -208,7 +209,7 @@ for name in name_terr_dict:
             output_lines.append(line)
 
 # Write to PAN_TE.rot
-with open(r"C:\Users\franzisf\PycharmProjects\gplatization\PAN_TE.rot", "w") as f:
+with open(r"", "w") as f:
     for line in output_lines:
         f.write(line + "\n")
 
